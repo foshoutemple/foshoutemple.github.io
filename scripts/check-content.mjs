@@ -18,7 +18,11 @@ for (const [section, entries] of Object.entries(resourceSections)) {
   assert(Object.hasOwn(copy.en.resources.sections, section), `Missing localized label for Resources section ${section}.`);
   assert(Array.isArray(entries), `Resources in ${section} must be an ordered list.`);
   for (const resource of entries) {
-    assert.match(new URL(resource.url).protocol, /^https?:$/, 'Resource links must use HTTP or HTTPS.');
+    if (resource.url.startsWith('/')) {
+      assert(!resource.url.startsWith('//'), `Use a site-root path for ${resource.url}.`);
+    } else {
+      assert.match(new URL(resource.url).protocol, /^https?:$/, 'External resource links must use HTTP or HTTPS.');
+    }
     for (const lang of languages) {
       assert(resource.title?.[lang]?.trim(), `Missing ${lang} resource title for ${resource.url}`);
       assert(resource.details?.[lang]?.trim(), `Missing ${lang} resource details for ${resource.url}`);

@@ -12,6 +12,19 @@
         "en": "PDF · Simplified Chinese with pinyin"
       },
       "url": "https://www.fojingzaixian.com/img/076%E3%80%8A%E4%BD%9B%E6%95%99%E5%BF%B5%E8%AF%B5%E9%9B%86%E3%80%8B%E6%97%A9%E8%AF%BE%EF%BC%88%E7%AE%80%E4%BD%93%E6%B3%A8%E9%9F%B3%E7%89%88%EF%BC%89.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "楞严咒（易背本）、大悲咒与十小咒",
+        "zh-hant": "楞嚴咒（易背本）、大悲咒與十小咒",
+        "en": "Shurangama Mantra, Great Compassion Mantra, and Ten Short Mantras"
+      },
+      "details": {
+        "zh-hans": "繁体中文（楞严咒附注音符号） · PDF",
+        "zh-hant": "繁體中文（楞嚴咒附注音符號） · PDF",
+        "en": "PDF · Traditional Chinese with Zhuyin for the Shurangama Mantra"
+      },
+      "url": "/resources/shurangama-and-other-mantras.pdf"
     }
   ],
   "sutras": [
@@ -27,6 +40,32 @@
         "en": "PDF · Traditional Chinese and English"
       },
       "url": "https://sunnyvale.ctzen.org/wp-content/uploads/2019/07/diamond-sutra-v1.9.17-201312011.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "《金刚经》（拼音版）",
+        "zh-hant": "《金剛經》（拼音版）",
+        "en": "The Diamond Sutra with Pinyin"
+      },
+      "details": {
+        "zh-hans": "简体中文 · PDF",
+        "zh-hant": "簡體中文 · PDF",
+        "en": "PDF · Simplified Chinese"
+      },
+      "url": "/resources/diamond-sutra-pinyin.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "《金刚经》与《心经》",
+        "zh-hant": "《金剛經》與《心經》",
+        "en": "The Diamond Sutra and the Heart Sutra"
+      },
+      "details": {
+        "zh-hans": "中英对照（成观法师英译） · PDF",
+        "zh-hant": "中英對照（成觀法師英譯） · PDF",
+        "en": "PDF · Traditional Chinese and English · Translated by Ven. Cheng Kuan"
+      },
+      "url": "/resources/diamond-and-heart-sutras-cheng-kuan.pdf"
     },
     {
       "title": {
@@ -66,6 +105,19 @@
         "en": "PDF · English and Chinese with pinyin"
       },
       "url": "https://www.fgsitc.org/wp-content/uploads/2024/04/Lotus-Sutras-Universal-Gate-Chapter-2016.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "《妙法莲华经讲记》",
+        "zh-hant": "《妙法蓮華經講記》",
+        "en": "Lotus Sutra Commentary"
+      },
+      "details": {
+        "zh-hans": "净界法师主讲 · 繁体中文（全五册） · PDF",
+        "zh-hant": "淨界法師主講 · 繁體中文（全五冊） · PDF",
+        "en": "PDF · Traditional Chinese, five volumes · Ven. Jingjie"
+      },
+      "url": "/resources/lotus-sutra-commentary.pdf"
     },
     {
       "title": {

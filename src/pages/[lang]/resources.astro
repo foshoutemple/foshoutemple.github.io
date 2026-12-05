@@ -2,7 +2,7 @@
 import Icon from '../../components/Icon.astro';
 import resources from '../../data/resources.json';
 import Layout from '../../layouts/Layout.astro';
-import { copy, languages } from '../../lib/temple.js';
+import { asset, copy, languages } from '../../lib/temple.js';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
@@ -31,7 +31,7 @@ const sections = Object.entries(resources).filter(([, entries]) => entries.lengt
         <ul class="resource-list" role="list">
           {entries.map(resource => (
             <li>
-              <a class="resource-link" href={resource.url} target="_blank" rel="noopener noreferrer">
+              <a class="resource-link" href={resource.url.startsWith('/') ? asset(resource.url) : resource.url} target="_blank" rel="noopener noreferrer">
                 <div>
                   <h3 class="resource-title">{resource.title[lang]}</h3>
                   <p>{resource.details[lang]}</p>
