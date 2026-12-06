@@ -17,14 +17,14 @@ const registration = isEvent ? entry.registration?.[lang] : null;
   <div class="prose">
     <p class="large-copy">{entry.description[lang]}</p>
     {isEvent && <p>{registration ? t.services.eventLanguage : t.services.eventAttendance}{' '}{t.services.afterPracticeMeal}</p>}
-    {dedication && <section class="notice-section">
-      <h2>{t.updates.dedicationTitle}</h2>
-      <p>{dedication}</p>
-    </section>}
     {registration && <section class="notice-section">
       <h2>{t.updates.registrationTitle}</h2>
       <p>{registration}</p>
       <a class="text-link" href={`mailto:${site.email}?subject=${encodeURIComponent(entry.title[lang])}`}>{t.common.email}<Icon name="mail" size={16}/></a>
+    </section>}
+    {dedication && <section class="notice-section">
+      <h2>{t.updates.dedicationTitle}</h2>
+      <p>{dedication}</p>
     </section>}
     {isEvent && <a class="button primary" href={link(lang,'visit')}>{t.nav.visit}<Icon/></a>}
     <slot/>
