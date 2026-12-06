@@ -18,7 +18,7 @@
       "publishedDate": "发布日期", "viewImage": "查看完整图片", "dailyStart": "每日 {time} 开始",
       "dedicationTitle": "功德回向",
       "defaultDedication": "愿以此法会功德，回向十方法界一切众生。祈愿国泰民安、合家平安，愿一切众生离苦得乐。",
-      "registrationTitle": "报名与供养"
+      "registrationTitle": "法会供养与登记"
     },
     "lunarPractice": {
       "firstTitle": "初一法会",
@@ -157,7 +157,7 @@
       "publishedDate": "發布日期", "viewImage": "查看完整圖片", "dailyStart": "每日 {time} 開始",
       "dedicationTitle": "功德迴向",
       "defaultDedication": "願以此法會功德，迴向十方法界一切眾生。祈願國泰民安、合家平安，願一切眾生離苦得樂。",
-      "registrationTitle": "報名與供養"
+      "registrationTitle": "法會供養與登記"
     },
     "lunarPractice": {
       "firstTitle": "初一法會",
@@ -296,7 +296,7 @@
       "publishedDate": "Published", "viewImage": "View full image", "dailyStart": "Daily at {time}",
       "dedicationTitle": "Dedication of Merit",
       "defaultDedication": "We dedicate the merit of this Dharma Assembly to all beings throughout the ten directions. May there be peace in the land, may families be safe, and may all beings be free from suffering and find happiness.",
-      "registrationTitle": "Registration and Offerings"
+      "registrationTitle": "Offerings and Registration"
     },
     "lunarPractice": {
       "firstTitle": "Dharma Assembly · Lunar Day 1",

@@ -29,7 +29,22 @@ dedication:
   zh-hant: "願以此功德迴向十方法界一切眾生。祈願國泰民安、人民安樂、合家平安、事業順利、心想事成。願歷代宗親蒙佛接引，累世冤親債主及墮胎嬰靈得度超升。"
   en: "We dedicate the merit of this assembly to all beings throughout the ten directions. May the land be at peace and its people live in well-being. May families be safe, their endeavors go smoothly, and their heartfelt wishes be fulfilled. May the Buddha welcome our ancestors, and may those to whom we owe karmic debts across lifetimes and the spirits of children lost through abortion find liberation and a favorable rebirth."
 registration:
-  zh-hans: "欢迎发心担任功德主，也可随喜供灯、供果或打斋。法会期间设有消灾及超度牌位。有意供养、担任功德主或登记牌位者，请及早与寺方联系，以便安排。感恩大众护持道场！"
-  zh-hant: "歡迎發心擔任功德主，也可隨喜供燈、供果或打齋。法會期間設有消災及超度牌位。有意供養、擔任功德主或登記牌位者，請及早與寺方聯絡，以便安排。感恩大眾護持道場！"
-  en: "You are welcome to become a Dharma Assembly sponsor, offer lamps or fruit, or sponsor a vegetarian meal. Blessing and memorial tablets are available throughout the assembly. Please contact the temple in advance to arrange offerings, sponsorship, or tablets. Thank you for supporting the temple."
+  zh-hans: |-
+    欢迎随喜供灯、供果、打斋，也欢迎发心担任功德主。
+
+    法会设有两类牌位。为自己或在世亲友祈福，可登记消灾牌位。为往生亲友追思回向，可登记超度牌位。
+
+    有意供养、担任功德主或登记牌位，敬请及早联系寺方，以便安排。感恩大众护持道场！
+  zh-hant: |-
+    歡迎隨喜供燈、供果、打齋，也歡迎發心擔任功德主。
+
+    法會設有兩類牌位。為自己或在世親友祈福，可登記消災牌位。為往生親友追思迴向，可登記超度牌位。
+
+    有意供養、擔任功德主或登記牌位，敬請及早聯絡寺方，以便安排。感恩大眾護持道場！
+  en: |-
+    You’re welcome to offer lamps or fruit, sponsor a vegetarian meal, or become a Dharma Assembly sponsor.
+
+    To pray for your own well-being or that of family and friends, you can register a blessing tablet. To remember someone who has died and dedicate merit to them, you can register a memorial tablet.
+
+    For offerings, sponsorship, or tablet registration, please contact the temple in advance. Thank you for supporting the temple.
 ---
