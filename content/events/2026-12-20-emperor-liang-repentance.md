@@ -21,9 +21,9 @@ title:
   zh-hant: "梁皇寶懺法會"
   en: "Emperor Liang Repentance Dharma Assembly"
 description:
-  zh-hans: "佛寿寺将于2026年12月20日至27日（农历十一月十二至十九）举行梁皇宝忏法会，为期八天。期间另有弥陀圣诞法会，12月27日圆满日将施放大蒙山一堂。欢迎大众随喜参加。"
-  zh-hant: "佛壽寺將於2026年12月20日至27日（農曆十一月十二至十九）舉行梁皇寶懺法會，為期八天。期間另有彌陀聖誕法會，12月27日圓滿日將施放大蒙山一堂。歡迎大眾隨喜參加。"
-  en: "Fo Shou Temple will hold the eight-day Emperor Liang Repentance Dharma Assembly from December 20 to 27, 2026, on days 12–19 of the 11th lunar month. The temple will also hold the Amitabha Buddha Birthday Dharma Assembly during this period and a Great Mengshan Food Offering Ceremony on the closing day, December 27. Everyone is welcome to take part."
+  zh-hans: "佛寿寺将于2026年12月20日至27日（农历十一月十二至十九）举行梁皇宝忏法会，为期八天。12月25日，弥陀圣诞法会与当日的梁皇宝忏法会一同举行。12月27日圆满日施放大蒙山一堂。欢迎大众随喜参加。"
+  zh-hant: "佛壽寺將於2026年12月20日至27日（農曆十一月十二至十九）舉行梁皇寶懺法會，為期八天。12月25日，彌陀聖誕法會與當日的梁皇寶懺法會一同舉行。12月27日圓滿日施放大蒙山一堂。歡迎大眾隨喜參加。"
+  en: "Fo Shou Temple will hold the eight-day Emperor Liang Repentance Dharma Assembly from December 20 to 27, 2026, on days 12–19 of the 11th lunar month. On December 25, the temple will hold the Amitabha Buddha Birthday Dharma Assembly together with that day’s Emperor Liang Repentance rites. The assembly concludes on December 27 with a Great Mengshan Food Offering Ceremony. Everyone is welcome to take part."
 dedication:
   zh-hans: "愿以此功德回向十方法界一切众生。祈愿国泰民安、人民安乐、合家平安、事业顺利、心想事成。愿历代宗亲蒙佛接引，累世冤亲债主及堕胎婴灵得度超升。"
   zh-hant: "願以此功德迴向十方法界一切眾生。祈願國泰民安、人民安樂、合家平安、事業順利、心想事成。願歷代宗親蒙佛接引，累世冤親債主及墮胎嬰靈得度超升。"
