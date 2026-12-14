@@ -47,6 +47,9 @@ for (const lang of languages) for (const route of ['', 'news/', 'services/']) {
   const section = html.match(/<section\b[^>]*id="latest-assemblies"[\s\S]*?<\/section>/)?.[0];
   assert(section?.includes(copy[lang].updates.assembliesTitle), 'Assemblies page must show the translated latest Dharma Assemblies title.');
   assert(!section.includes(`href="/${lang}/news/`), 'General news must not appear in the assemblies feed.');
+  assert(html.includes('href="#activity-calendar"'), 'Services needs a shortcut to the calendar.');
+  assert(section.includes(copy[lang].updates.pastAssemblies), 'The archive must be translated.');
+  assert(!section.includes('<img'), 'Services should link directly to the full poster pages.');
  }
  const announcementSection = html.match(new RegExp(`<section\\b[^>]*id="${sectionId}"[\\s\\S]*?<\\/section>`))?.[0];
  assert(announcementSection && !announcementSection.includes(`/services/lunar-`), 'Recurring dates belong in the calendars, not the announcement feeds.');
@@ -63,7 +66,7 @@ for(const lang of languages){
  for(const record of lunarData.dates.filter(record=>!lunarData.excludedDates.includes(record.date))){
   const slug=`lunar-${record.date}`;
   const replacedByBirthday=birthdayDates.has(record.date);
-  const replacedByAnnouncement=calendarEvents.some(event=>event.date===record.date&&event.replacesLunarPractice===true);
+  const replacedByAnnouncement=calendarEvents.some(event=>!event.lunarDay && event.date<=record.date && record.date<=(event.endDate??event.date));
   const expectedVisible=!replacedByBirthday&&!replacedByAnnouncement;
   const items=calendarEvents.filter(event=>event.slug===slug);
   assert.equal(items.length,expectedVisible?1:0,`${lang}: overlapping birthday assemblies must replace recurring lunar entries`);
@@ -73,8 +76,8 @@ for(const lang of languages){
    assert(html.includes(`datetime="${record.date}"`) && html.includes(items[0].lunar[lang]),'Details must show both civil and lunar dates.');
    assert(html.includes(`activity-date=${record.date}`),'Details must return to their selected calendar date.');
    if(record.date.startsWith(`${renderedYear}-`))assert(calendarHtml.includes(`/services/${slug}/`),'Full calendar must include lunar assemblies in its rendered list.');
-  } else if(replacedByBirthday && record.date.startsWith(`${renderedYear}-`)) {
-   assert(!calendarHtml.includes(`/services/${slug}/`),'Full calendar must omit a recurring date replaced by a birthday assembly.');
+  } else {
+   assert(!calendarHtml.includes(`/services/${slug}/`),'Full calendar must omit superseded recurring dates.');
   }
  }
 }

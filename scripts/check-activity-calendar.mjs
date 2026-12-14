@@ -32,7 +32,7 @@ const translations = {'zh-hans':'测试', 'zh-hant':'測試', en:'Test'};
 const frontmatter = {draft:false, slug:'special-service', date:'2026-09-13', title:translations, description:translations};
 const events = publishedEvents({confirmed:{frontmatter}, draft:{frontmatter:{...frontmatter, slug:'private-draft', draft:true}}, nextMonth:{frontmatter:{...frontmatter, slug:'next-month', date:'2026-10-04'}}});
 const both = monthActivities('2026-09', events);
-assert.equal(both.filter(entry => entry.date === '2026-09-13').length, 2, 'A special service and regular practice can share a date.');
+assert.deepEqual(both.filter(entry => entry.date === '2026-09-13').map(e=>e.slug), ['special-service'], 'Only the announced service appears on a special Sunday.');
 assert(!both.some(entry => entry.slug === 'private-draft' || entry.slug === 'next-month'));
 const adjusted = monthActivities('2026-09', events, ['2026-09-13']);
 assert.deepEqual(adjusted.filter(entry => entry.date === '2026-09-13').map(entry => entry.type), ['service'], 'Excluding regular practice must preserve the announced service.');
@@ -69,14 +69,26 @@ assert.equal(lunar.find(e => e.date === '2026-01-03').lunarYear, 2025, 'January 
 assert.equal(lunar.find(e => e.date === '2027-02-06').lunar['zh-hant'], '農曆2027年正月初一', 'Do not use the ICU one-day shift.');
 assert.equal(lunar.find(e => e.date === '2027-02-20').lunarDay, 15);
 assert(!lunar.some(e => e.date === '2027-02-07' || e.date === '2027-02-21'));
-const withoutBirthdayOverlap = suppressOverlappingLunarEvents(lunar, holyDays.events);
+const withoutBirthdayOverlap = suppressOverlappingLunarEvents(lunar, holyDays.events.filter(e=>e.type==='birth'));
 const birthdayOverlapDates = holyDays.events.filter(event => event.type === 'birth' && lunar.some(lunarEvent => lunarEvent.date === event.date)).map(event => event.date);
 assert(birthdayOverlapDates.length, 'The verified holy-day data must exercise birthday/lunar-date precedence.');
 for (const date of birthdayOverlapDates) assert(!withoutBirthdayOverlap.some(event => event.date === date), `Birthday assembly must replace the recurring lunar assembly on ${date}.`);
 const announcedBirthday = {...frontmatter, date:'2026-09-25', replacesLunarPractice:true};
 assert(!suppressOverlappingLunarEvents([...lunar, {...lunar[0], date:'2026-09-25'}], [announcedBirthday]).some(event => event.date === '2026-09-25'), 'An announced birthday assembly must replace a same-day recurring lunar assembly.');
 assert.equal(monthActivities('2026-05', lunar).filter(e => e.date === '2026-05-17').length, 2, 'A lunar assembly and Sunday practice can share a date.');
-assert.equal(monthActivities('2026-09', [...lunar, {...frontmatter, date:'2026-09-11'}]).filter(e => e.date === '2026-09-11').length, 2, 'A special announcement must not erase a lunar assembly on the same date.');
+const specialWeek = [
+  {...frontmatter, slug:'liang', date:'2026-12-20', endDate:'2026-12-27'},
+  {...frontmatter, slug:'amitabha', date:'2026-12-25'},
+];
+const week = monthActivities('2026-12', [...lunar, ...specialWeek]);
+for (const day of [20,21,22,23,24,25,26,27]) {
+  assert.deepEqual(week.filter(e => e.date === `2026-12-${day}`).map(e=>e.slug), day===25 ? ['amitabha','liang'] : ['liang']);
+}
+assert.equal(nextPracticeDate('2026-12-14', [], specialWeek), '2027-01-03');
+assert.equal(nextPracticeDate('2026-12-13', [], specialWeek), '2026-12-13');
+assert(!suppressOverlappingLunarEvents(lunar, specialWeek).some(e=>e.date==='2026-12-23'));
+assert(week.some(e=>e.date==='2026-12-09' && e.lunarDay===1));
+assert(week.some(e=>e.date==='2026-12-13' && e.type==='weekly'));
 const adjustedLunar = buildLunarPracticeEvents({...lunarData, time:'10:00', excludedDates:['2026-09-11'], timeOverrides:{'2026-09-25':'11:00','2026-10-10':null}}, copy);
 assert(!adjustedLunar.some(e => e.date === '2026-09-11'));
 assert.equal(adjustedLunar.find(e => e.date === '2026-09-25').time, '11:00');

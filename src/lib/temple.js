@@ -7,7 +7,7 @@ import {buildLunarPracticeEvents, suppressOverlappingLunarEvents} from './lunar-
 export { copy, calendar, site, lunarPractice };
 export const defaultDharmaTime = '10:00';
 const generatedLunarEvents = buildLunarPracticeEvents(lunarPractice, copy);
-export const lunarEvents = suppressOverlappingLunarEvents(generatedLunarEvents, calendar.events);
+export const lunarEvents = suppressOverlappingLunarEvents(generatedLunarEvents, calendar.events.filter(e => e.type === 'birth'));
 export const calendarEntries = [
   ...calendar.events.map(event => ({...event, route:`calendar/${event.id}`})),
   ...lunarEvents.map(event => ({...event, id:event.slug, type:'assembly', route:`services/${event.slug}`})),

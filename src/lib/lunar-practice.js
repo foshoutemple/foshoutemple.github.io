@@ -1,3 +1,5 @@
+import {coversDate} from './activity-calendar.js';
+
 // Consume verified civil dates. Do not recalculate lunar dates in the browser.
 export function buildLunarPracticeEvents(data, copy) {
   const defaultTime = data.time ?? '10:00';
@@ -16,13 +18,7 @@ export function buildLunarPracticeEvents(data, copy) {
   }));
 }
 
-// A published Buddha/Bodhisattva birthday assembly takes precedence over the
-// recurring first/fifteenth-day assembly on the same civil date. Holy-day
-// records use type: "birth"; an announced assembly can opt in explicitly with
-// replacesLunarPractice: true.
+// The caller supplies birthday observances or published special assemblies.
 export function suppressOverlappingLunarEvents(lunarEvents, priorityEvents = []) {
-  const priorityDates = new Set(priorityEvents
-    .filter(event => event?.type === 'birth' || event?.replacesLunarPractice === true)
-    .map(event => event.date));
-  return lunarEvents.filter(event => !priorityDates.has(event.date));
+  return lunarEvents.filter(event => !priorityEvents.some(special => coversDate(special, event.date)));
 }

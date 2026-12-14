@@ -143,6 +143,10 @@ summary::-webkit-details-marker{display:none}
 .about-feature{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:center}.about-feature img{width:100%}
 .prose p{max-width:65ch;line-height:2;color:var(--muted)}.prose h2{margin-top:36px;font-size:28px;margin-bottom:16px}.prose .large-copy{font-size:21px;line-height:2;color:var(--ink)}
 .story-row{display:grid;grid-template-columns:.8fr 1fr;gap:100px;align-items:center}.story-row>div>p{color:var(--muted);margin-bottom:30px}
+.service-links{display:flex;gap:0 24px;flex-wrap:wrap}
+.service-links .schedule-link{gap:8px}
+.schedule-label:has([data-next-sunday]){flex-wrap:wrap;gap:4px 12px}
+.service-schedule-heading .schedule-date{display:block;margin-top:8px}
 .schedule-link{margin-top:12px;min-height:44px;padding-block:7px;gap:12px}
 .service-main{display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"photo schedule";gap:70px;margin-bottom:85px;align-items:start}
 .service-photo{grid-area:photo}

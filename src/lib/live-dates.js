@@ -2,8 +2,8 @@ import { todayInPhilly } from './temple.js';
 import { nextPracticeDate } from './activity-calendar.js';
 import regular from '../data/weekly-practice.json';
 
-export function nextSundayDate(today = todayInPhilly()) {
-  return nextPracticeDate(today, regular.excludedDates);
+export function nextSundayDate(today = todayInPhilly(), specials = []) {
+  return nextPracticeDate(today, regular.excludedDates, specials);
 }
 
 const observers = new Set();
