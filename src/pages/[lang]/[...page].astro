@@ -120,6 +120,16 @@ const servicePhoto=isSundayPage
 {page==='offerings' && <>
  <section class="container page-heading"><h1>{t.offerings.title}</h1><p>{t.offerings.intro}</p></section>
  <section class="container offerings-main"><div class="offerings-copy"><article><h2>{t.offerings.offeringTitle}</h2><p>{t.offerings.offeringText}</p></article><article><h2>{t.offerings.mealTitle}</h2><p>{t.offerings.mealText}</p></article><div class="offering-invitation"><p>{t.offerings.invitation}</p><a class="text-link" href={link(lang,'visit')}>{t.nav.visit}<Icon/></a></div></div><figure><img src={asset('images/altar-offerings.jpg')} width="1280" height="960" alt={t.photos.offerings.alt}/><figcaption>{t.photos.offerings.caption}</figcaption></figure></section>
+ <figure class="container meal-gallery">
+   <div class="meal-photos">
+     <img src={asset('images/dining-room.webp')} width="1280" height="960" alt={t.photos.meals.room} loading="lazy" decoding="async"/>
+     <img src={asset('images/vegetarian-buffet.webp')} width="720" height="960" alt={t.photos.meals.buffet} loading="lazy" decoding="async"/>
+     <div class="meal-detail">
+       <img src={asset('images/vegetarian-dishes.webp')} width="720" height="960" alt={t.photos.meals.dishes} loading="lazy" decoding="async"/>
+     </div>
+   </div>
+   <figcaption>{t.photos.meals.caption}</figcaption>
+ </figure>
  <section class="container section compact-close"><h2>{t.home.weeklyTitle}</h2><p>{t.home.weeklyIntro}</p><a class="button primary" href={link(lang,'services/sunday')}>{t.common.viewSchedule}<Icon/></a></section>
 </>}
 

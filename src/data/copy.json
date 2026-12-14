@@ -7,6 +7,12 @@
       "practice": { "alt": "大众在佛殿内合掌共修，前方可见经本与法器", "caption": "大众在佛殿内共修" },
       "altarGathering": { "alt": "大众齐聚佛殿，佛坛前陈设香炉、鲜花与水果供品", "caption": "佛殿内的礼佛场景" },
       "offerings": { "alt": "佛像前陈设供花，来访者身旁的供桌上摆放着点亮的供灯", "caption": "佛前供灯与供花" },
+      "meals": {
+        "room": "楼下斋堂内，几位同修正在整理桌椅，取餐台设在墙边",
+        "buffet": "取餐台上依次摆放着电饭锅和盛有各式素菜的餐盘",
+        "dishes": "餐盘里的花椰菜和其他素菜",
+        "caption": "佛寿寺斋堂与共修后的素斋"
+      },
       "mainHall": { "alt": "大众在佛寿寺大殿的佛像前诵经礼佛", "caption": "大殿" },
       "ksitigarbhaHall": { "alt": "佛寿寺地藏殿内供奉地藏菩萨，佛前摆放水果、牌位与莲花灯", "caption": "地藏殿" },
       "rebirthHall": { "alt": "佛寿寺往生堂佛前供桌与莲花灯，鲜花与供品整齐陈设", "caption": "往生堂" }
@@ -146,6 +152,12 @@
       "practice": { "alt": "大眾在佛殿內合掌共修，前方可見經本與法器", "caption": "大眾在佛殿內共修" },
       "altarGathering": { "alt": "大眾齊聚佛殿，佛壇前陳設香爐、鮮花與水果供品", "caption": "佛殿內的禮佛場景" },
       "offerings": { "alt": "佛像前陳設供花，來訪者身旁的供桌上擺放著點亮的供燈", "caption": "佛前供燈與供花" },
+      "meals": {
+        "room": "樓下齋堂內，幾位同修正在整理桌椅，取餐台設在牆邊",
+        "buffet": "取餐台上依次擺放著電飯鍋和盛有各式素菜的餐盤",
+        "dishes": "餐盤裡的花椰菜和其他素菜",
+        "caption": "佛壽寺齋堂與共修後的素齋"
+      },
       "mainHall": { "alt": "大眾在佛壽寺大殿的佛像前誦經禮佛", "caption": "大殿" },
       "ksitigarbhaHall": { "alt": "佛壽寺地藏殿內供奉地藏菩薩，佛前擺放水果、牌位與蓮花燈", "caption": "地藏殿" },
       "rebirthHall": { "alt": "佛壽寺往生堂佛前供桌與蓮花燈，鮮花與供品整齊陳設", "caption": "往生堂" }
@@ -285,6 +297,12 @@
       "practice": { "alt": "Participants stand with palms joined in the Buddha hall, with sutra books and ritual instruments in the foreground", "caption": "Shared practice in the Buddha hall" },
       "altarGathering": { "alt": "People gather in the Buddha hall, with incense burners, flowers, and fruit offerings before the altar", "caption": "Gathering for worship in the Buddha hall" },
       "offerings": { "alt": "Flower offerings stand before Buddha statues, with lit offering lamps on a table beside visitors", "caption": "Light and flower offerings before the Buddhas" },
+      "meals": {
+        "room": "People tidying the downstairs dining room beside a serving table along the wall",
+        "buffet": "Rice cookers and a row of trays of vegetarian dishes on the serving table",
+        "dishes": "A closer look at the cauliflower and other vegetables in the serving trays",
+        "caption": "The dining room at Fo Shou Temple and the vegetarian meal served after practice"
+      },
       "mainHall": { "alt": "Inside Fo Shou Temple's Buddha hall, people chant and pay respects before the Buddha statues and offering tables", "caption": "Buddha hall" },
       "ksitigarbhaHall": { "alt": "The Ksitigarbha Hall at Fo Shou Temple, with Ksitigarbha Bodhisattva, memorial tablets, fruit, and lotus lamps", "caption": "Ksitigarbha Hall" },
       "rebirthHall": { "alt": "The Rebirth Hall at Fo Shou Temple, with a table of flowers, offerings, and lotus lamps before the altar", "caption": "Rebirth Hall" }
