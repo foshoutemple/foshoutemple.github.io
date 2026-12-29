@@ -2,6 +2,7 @@
 import {asset, copy, link, site} from '../lib/temple.js';
 import {announcementImageSource} from '../lib/event-content.js';
 import Icon from './Icon.astro';
+import EventDate from './EventDate.astro';
 const {lang, entry, isEvent = false, dedication} = Astro.props;
 const t = copy[lang];
 const imageSrc = announcementImageSource(entry.image, lang);
@@ -16,7 +17,12 @@ const registration = isEvent ? entry.registration?.[lang] : null;
   </figure>}
   <div class="prose">
     <p class="large-copy">{entry.description[lang]}</p>
-    {isEvent && <p>{registration ? t.services.eventLanguage : t.services.eventAttendance}{' '}{t.services.afterPracticeMeal}</p>}
+    {entry.schedule?.map(item => <section class="notice-section">
+      <div class="session-date"><EventDate lang={lang} date={item.date} endDate={item.endDate}/> · {item.lunar[lang]}</div>
+      <h2>{item.title[lang]}</h2>
+      <p>{item.description[lang]}</p>
+    </section>)}
+    {isEvent && !entry.schedule && <p>{registration ? t.services.eventLanguage : t.services.eventAttendance}{' '}{t.services.afterPracticeMeal}</p>}
     {registration && <section class="notice-section">
       <h2>{t.updates.registrationTitle}</h2>
       {registration.trim().split(/\n\s*\n/).map(paragraph => <p>{paragraph}</p>)}
@@ -41,6 +47,7 @@ const registration = isEvent ? entry.registration?.[lang] : null;
   .prose .large-copy {margin-top:0;}
   .notice-section {margin-block:28px;border-top:1px solid var(--line);padding-top:20px;}
   .notice-section h2 {font-size:24px;margin:0;}
+  .session-date {color:var(--red);font-size:16px;margin-bottom:6px;}
   .notice-section p {margin:8px 0 0;}
   .notice-section p + p {margin-top:.75em;}
   .notice-section .text-link {margin-top:12px;}

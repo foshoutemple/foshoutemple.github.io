@@ -1,8 +1,21 @@
 import assert from 'node:assert/strict';
-import {announcementImageSource, latestUpdates, publishedEvents, publishedNews} from '../src/lib/event-content.js';
+import {announcementImageSource, calendarServices, latestUpdates, publishedEvents, publishedNews} from '../src/lib/event-content.js';
 
 const text = {'zh-hans':'测试消息', 'zh-hant':'測試消息', en:'Test announcement'};
 const base = {draft:false, slug:'announcement', date:'2026-09-08', title:text, description:text};
+const session = {date:'2027-02-05',title:text,lunar:text,description:text};
+const festival = {...base,date:session.date,endDate:'2027-02-14',schedule:[
+  session,{...session,time:'22:00–24:00'},
+  {...session,date:'2027-02-06',endDate:'2027-02-11'},
+  {...session,date:'2027-02-14'},
+]};
+const services = calendarServices([festival]);
+assert.deepEqual(services.map(e=>e.date.slice(-2)),['05','05','06','07','08','09','10','11','14']);
+assert.equal(services[0].time,'');
+assert.equal(services[1].time,'22:00–24:00');
+assert(services.every(e=>e.slug===festival.slug));
+assert.deepEqual(calendarServices([base]),[base]);
+assert.throws(()=>calendarServices([{...festival,endDate:'2027-02-11'}]),/outside announcement/);
 const image = {src:'/images/posters/assembly.png', width:1054, height:1492, alt:text};
 const news = publishedNews({
   withImage:{frontmatter:{...base, image}},

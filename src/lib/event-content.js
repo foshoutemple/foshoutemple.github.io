@@ -89,6 +89,31 @@ export function publishedEvents(modules, reservedSlugs = []) {
   return publishedEntries(modules, ['sunday', ...reservedSlugs]);
 }
 
+// The notice spans a season, but only its scheduled dates replace regular practice.
+export function calendarServices(notices) {
+  return notices.flatMap(notice => {
+    if (!notice.schedule) return [notice];
+    if (!Array.isArray(notice.schedule) || !notice.schedule.length) throw new Error(`Empty schedule: ${notice.slug}`);
+    return notice.schedule.flatMap((item,index) => {
+      const source = `${notice.slug} schedule item ${index+1}`;
+      for (const key of ['title','lunar','description']) localizedText(item[key],key,source);
+      const start = normalizeEventDate(item.date,source);
+      const end = normalizeEventDate(item.endDate ?? item.date,source);
+      if (start < notice.date || end < start || end > (notice.endDate ?? notice.date)) {
+        throw new Error(`Date outside announcement: ${source}`);
+      }
+      const days = [];
+      for (let d = Date.parse(start); d <= Date.parse(end); d += 86400000) {
+        const date = new Date(d).toISOString().slice(0,10);
+        days.push({slug:notice.slug, date, title:item.title, time:item.time ?? '',
+          lunar:start===end ? item.lunar : undefined, holyDayId:item.holyDayId,
+          sessionId:`${notice.slug}-${index}-${date}`});
+      }
+      return days;
+    });
+  });
+}
+
 export function publishedNews(modules) {
   return publishedEntries(modules);
 }

@@ -10,24 +10,25 @@ import AnnouncementDetail from '../../components/AnnouncementDetail.astro';
 import AmitabhaVows from '../../components/AmitabhaVows.astro';
 import EventDate from '../../components/EventDate.astro';
 import {copy,calendar,calendarEntries,site,languages,link,asset,dateText,getUpcoming,lunarEvents,defaultDharmaTime,assemblyTimeText} from '../../lib/temple.js';
-import {publishedEvents,publishedNews} from '../../lib/event-content.js';
+import {publishedEvents,publishedNews,calendarServices} from '../../lib/event-content.js';
 import {suppressOverlappingLunarEvents} from '../../lib/lunar-practice.js';
 import {nextSundayDate} from '../../lib/live-dates.js';
 import {coversDate} from '../../lib/activity-calendar.js';
 
 const customEvents=publishedEvents(import.meta.glob('../../../content/events/*.md',{eager:true}),lunarEvents.map(e=>e.slug));
-const assemblyLunarEvents=suppressOverlappingLunarEvents(lunarEvents, customEvents);
+const sessions=calendarServices(customEvents);
+const assemblyLunarEvents=suppressOverlappingLunarEvents(lunarEvents, sessions);
 const assemblyEvents=[...customEvents,...assemblyLunarEvents];
 // Keep old lunar links useful when an announcement supersedes a recurring date.
 const superseded=lunarEvents.filter(event=>!assemblyLunarEvents.includes(event));
 const fullCalendarEntries=calendarEntries.flatMap(entry=>{
  if(entry.type!=='assembly') return [entry];
- const specials=customEvents.filter(event=>coversDate(event,entry.date));
+ const specials=sessions.filter(event=>coversDate(event,entry.date));
  return specials.length ? specials.map(event=>({...event,date:entry.date,id:event.slug,type:'assembly',route:`services/${event.slug}`})) : [entry];
 });
 // An existing birthday can already have removed the recurring date.
-for(const event of customEvents.filter(e=>e.replacesLunarPractice && !lunarEvents.some(l=>l.date===e.date))){
- fullCalendarEntries.push({...event,id:event.slug,type:'assembly',route:`services/${event.slug}`});
+for(const event of sessions.filter(e=>(e.replacesLunarPractice || (e.sessionId && !e.holyDayId)) && !lunarEvents.some(l=>l.date===e.date))){
+ fullCalendarEntries.push({...event,id:event.sessionId ?? event.slug,type:'assembly',route:`services/${event.slug}`});
 }
 fullCalendarEntries.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
 const news=publishedNews(import.meta.glob('../../../content/news/*.md',{eager:true}));
@@ -52,7 +53,7 @@ const upcoming=getUpcoming(3);
 const pendingTime=t.activityCalendar.pendingTime;
 const fullCalendar=lang==='en'?'View the full calendar':lang==='zh-hans'?'查看全年日历':'查看全年日曆';
 const nextText=lang==='en'?'Next observances':lang==='zh-hans'?'近期佛教纪念日':'近期佛教紀念日';
-const specialDates=customEvents.map(({date,endDate})=>({date,endDate}));
+const specialDates=sessions.map(({date,endDate})=>({date,endDate}));
 const sundayDate=nextSundayDate(undefined,specialDates);
 const sundayLabel=dateText(sundayDate,lang,{year:'numeric',month:'long',day:'numeric'});
 const isSundayPage=page==='services/sunday';
@@ -115,7 +116,7 @@ const servicePhoto=isSundayPage
  </section>
  {!isSundayPage && <>
    <TempleUpdates lang={lang} events={customEvents} assembliesOnly/>
-   <ActivityCalendar lang={lang} events={assemblyEvents}/>
+   <ActivityCalendar lang={lang} events={[...sessions,...assemblyLunarEvents]}/>
  </>}
  <section class="container service-main" aria-labelledby="sunday-schedule-heading">
    <div class="service-schedule">
@@ -215,7 +216,7 @@ const servicePhoto=isSundayPage
 {replaced && <section class="container page-heading">
  <h1>{dateText(replaced.date,lang)}</h1>
  <p>{t.updates.specialOnly}</p>
- {customEvents.filter(e=>coversDate(e,replaced.date)).map(e=><p><a class="text-link schedule-link" href={link(lang,`services/${e.slug}`)}>{e.title[lang]}<Icon/></a></p>)}
+ {sessions.filter(e=>coversDate(e,replaced.date)).map(e=><p><a class="text-link schedule-link" href={link(lang,`services/${e.slug}`)}>{e.title[lang]}<Icon/></a></p>)}
 </section>}
 {customEvent && <>
  <section class="container page-heading event-heading">
