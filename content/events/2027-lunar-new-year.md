@@ -7,13 +7,16 @@ endDate: "2027-02-20"
 time: ""
 holyDayId: "2026-huayan-birthday"
 image:
-  src: "/images/posters/2027-lunar-new-year.png"
+  src:
+    zh-hant: "/images/posters/2027-lunar-new-year.png"
+    zh-hans: "/images/posters/2027-lunar-new-year-zh-hans.png"
+    en: "/images/posters/2027-lunar-new-year-en.png"
   width: 1920
   height: 2700
   alt:
     zh-hant: "佛壽寺丁未年新春法會通告，列有除夕至元宵的五場法會。"
     zh-hans: "佛寿寺丁未年新春法会通告，列有除夕至元宵的五场法会。"
-    en: "Fo Shou Temple’s Chinese poster listing five assemblies from Lunar New Year’s Eve through the Lantern Festival."
+    en: "Fo Shou Temple’s Lunar New Year poster listing five Dharma assemblies from February 5 to 20, 2027."
 title:
   zh-hant: "二〇二七年新春法會通告"
   zh-hans: "二〇二七年新春法会通告"

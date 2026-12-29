@@ -25,6 +25,32 @@
         "en": "PDF · Traditional Chinese with Zhuyin for the Shurangama Mantra"
       },
       "url": "/resources/shurangama-and-other-mantras.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "阿弥陀佛四十八大愿礼忏（简体版）",
+        "zh-hant": "阿彌陀佛四十八大願禮懺（簡體版）",
+        "en": "Amitabha’s 48 Great Vows Repentance Liturgy (Simplified Chinese)"
+      },
+      "details": {
+        "zh-hans": "含《净土文》、回向偈及回向 · 大字版 PDF · 17 页",
+        "zh-hant": "含《淨土文》、回向偈及回向 · 大字版 PDF · 17 頁",
+        "en": "Includes the Pure Land prayer and dedications · Large-print PDF · 17 pages"
+      },
+      "url": "/resources/amitabha-48-vows-zh-hans.pdf"
+    },
+    {
+      "title": {
+        "zh-hans": "阿弥陀佛四十八大愿礼忏（繁体版）",
+        "zh-hant": "阿彌陀佛四十八大願禮懺（繁體版）",
+        "en": "Amitabha’s 48 Great Vows Repentance Liturgy (Traditional Chinese)"
+      },
+      "details": {
+        "zh-hans": "含《净土文》、回向偈及回向 · 大字版 PDF · 17 页",
+        "zh-hant": "含《淨土文》、回向偈及回向 · 大字版 PDF · 17 頁",
+        "en": "Includes the Pure Land prayer and dedications · Large-print PDF · 17 pages"
+      },
+      "url": "/resources/amitabha-48-vows-zh-hant.pdf"
     }
   ],
   "sutras": [
