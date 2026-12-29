@@ -38,8 +38,11 @@ export function getStaticPaths(){
  return languages.flatMap(lang=>pages.map(page=>({params:{lang,page}})));
 }
 const {lang,page:route}=Astro.params;const page=route || '';const t=copy[lang];
-const event=page.startsWith('calendar/')?calendar.events.find(e=>`calendar/${e.id}`===page):null;
-const customEvent=page.startsWith('services/')?assemblyEvents.find(e=>`services/${e.slug}`===page):null;
+const holyDay=page.startsWith('calendar/')?calendar.events.find(e=>`calendar/${e.id}`===page):null;
+// Keep the existing holy-day link in sync with its published assembly.
+const linkedAssembly=holyDay && customEvents.find(e=>e.holyDayId===holyDay.id && e.date===holyDay.date);
+const event=linkedAssembly?null:holyDay;
+const customEvent=page.startsWith('services/')?assemblyEvents.find(e=>`services/${e.slug}`===page):linkedAssembly;
 const backToActivityCalendar=customEvent && (customEvent.lunar || customEvent.endDate > customEvent.date);
 const newsItem=page.startsWith('news/')?news.find(e=>`news/${e.slug}`===page):null;
 const pageKey=page.split('/')[0];
@@ -217,11 +220,11 @@ const servicePhoto=isSundayPage
 {customEvent && <>
  <section class="container page-heading event-heading">
    <a class="back-link" href={backToActivityCalendar ? `${link(lang,'services')}?activity-month=${customEvent.date.slice(0,7)}&activity-date=${customEvent.date}#activity-calendar` : `${link(lang,'services')}#latest-assemblies`}><Icon name="left"/>{backToActivityCalendar ? t.lunarPractice.backCalendar : t.updates.backToAssemblies}</a>
-   <h1>{customEvent.title[lang]}</h1>
+   <h1>{customEvent.title[lang].split(/(?=（)/u).map(part => <span style="display:inline-block">{part}</span>)}</h1>
    <div class="assembly-when">
      <EventDate lang={lang} date={customEvent.date} endDate={customEvent.endDate}/>
      {customEvent.lunar && <span>{customEvent.lunar[lang]}</span>}
-     <span>{assemblyTimeText(customEvent, lang)}</span>
+     {customEvent.time !== '' && <span>{assemblyTimeText(customEvent, lang)}</span>}
    </div>
  </section>
  <AnnouncementDetail lang={lang} entry={customEvent} isEvent dedication={customEvents.includes(customEvent) ? (customEvent.dedication?.[lang] ?? t.updates.defaultDedication) : null}>

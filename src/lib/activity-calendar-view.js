@@ -10,7 +10,7 @@ export function activityCalendarView(month, events, regular, lang, selectedDate,
   const title = entry => entry.type === 'weekly' ? t.weeklyTitle : entry.title[lang];
   const time = entry => entry.type === 'weekly'
     ? `${regular.morningStart}–${regular.morningEnd} · ${regular.afternoonStart}`
-    : entry.time || t.pendingTime;
+    : entry.time ?? t.pendingTime;
   const cells = monthDays(month).map(date => {
     if (!date) return '<td class="activity-outside" aria-hidden="true"></td>';
     const items = entries.filter(entry => entry.date === date);

@@ -30,7 +30,7 @@ const Heading = pageHeading ? 'h1' : 'h2';
             <div class="update-meta">
               {entry.route === 'news' && <span>{t.publishedDate}</span>}
               <EventDate lang={lang} date={entry.date} endDate={entry.endDate} showWeekday={false}/>
-              {entry.route === 'services' && <span>{assemblyTimeText(entry, lang)}</span>}
+              {entry.route === 'services' && entry.time !== '' && <span>{assemblyTimeText(entry, lang)}</span>}
             </div>
             {!assembliesOnly && <p>{entry.description[lang]}</p>}
           </div>
