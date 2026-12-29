@@ -11,6 +11,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const { nav, resources: text } = copy[lang];
 const sections = Object.entries(resources).filter(([, entries]) => entries.length > 0);
+const resourceHref = (url: string) => url.startsWith('/') ? asset(url) : url;
 ---
 
 <Layout lang={lang} page="resources" title={nav.resources} description={text.intro}>
@@ -31,13 +32,28 @@ const sections = Object.entries(resources).filter(([, entries]) => entries.lengt
         <ul class="resource-list" role="list">
           {entries.map(resource => (
             <li>
-              <a class="resource-link" href={resource.url.startsWith('/') ? asset(resource.url) : resource.url} target="_blank" rel="noopener noreferrer">
-                <div>
+              {'editions' in resource ? (
+                <div class="resource-editions">
                   <h3 class="resource-title">{resource.title[lang]}</h3>
                   <p>{resource.details[lang]}</p>
+                  <div class="edition-links">
+                    {resource.editions.map(edition => (
+                      <a href={resourceHref(edition.url)} target="_blank" rel="noopener noreferrer"
+                         aria-label={`${edition.label[lang]} · ${resource.title[lang]} (PDF)`}>
+                        {edition.label[lang]} <Icon name="external" size={16}/>
+                      </a>
+                    ))}
+                  </div>
                 </div>
-                <Icon name="external" size={20}/>
-              </a>
+              ) : (
+                <a class="resource-link" href={resourceHref(resource.url)} target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <h3 class="resource-title">{resource.title[lang]}</h3>
+                    <p>{resource.details[lang]}</p>
+                  </div>
+                  <Icon name="external" size={20}/>
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -110,17 +126,20 @@ const sections = Object.entries(resources).filter(([, entries]) => entries.lengt
     min-inline-size: 0;
   }
 
-  .resource-link .resource-title {
+  .resource-list .resource-title {
     margin: 0;
     font-size: clamp(22px, 2.1vw, 28px);
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 1px;
     line-height: 1.4;
     text-wrap: wrap;
   }
 
-  .resource-link p {
+  .resource-link .resource-title {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 1px;
+  }
+
+  .resource-list p {
     margin: 7px 0 0;
     color: var(--muted);
     font-size: 15px;
@@ -128,5 +147,27 @@ const sections = Object.entries(resources).filter(([, entries]) => entries.lengt
 
   .resource-link :global(svg) {
     color: var(--red);
+  }
+
+  .resource-editions {
+    padding-block: 22px 12px;
+  }
+
+  .edition-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-block-start: 6px;
+  }
+
+  .edition-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 44px;
+    font-size: 16px;
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: .25em;
   }
 </style>

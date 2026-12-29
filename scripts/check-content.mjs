@@ -18,14 +18,23 @@ for (const [section, entries] of Object.entries(resourceSections)) {
   assert(Object.hasOwn(copy.en.resources.sections, section), `Missing localized label for Resources section ${section}.`);
   assert(Array.isArray(entries), `Resources in ${section} must be an ordered list.`);
   for (const resource of entries) {
-    if (resource.url.startsWith('/')) {
-      assert(!resource.url.startsWith('//'), `Use a site-root path for ${resource.url}.`);
-    } else {
-      assert.match(new URL(resource.url).protocol, /^https?:$/, 'External resource links must use HTTP or HTTPS.');
+    const grouped = 'editions' in resource;
+    assert(grouped !== ('url' in resource), `Provide either a URL or editions in ${section}.`);
+    const links = grouped ? resource.editions : [resource];
+    assert(Array.isArray(links) && links.length, `Missing resource links in ${section}.`);
+    for (const {url, label} of links) {
+      if (url.startsWith('/')) {
+        assert(!url.startsWith('//'), `Use a site-root path for ${url}.`);
+      } else {
+        assert.match(new URL(url).protocol, /^https?:$/, 'External resource links must use HTTP or HTTPS.');
+      }
+      if (grouped) {
+        for (const lang of languages) assert(label?.[lang]?.trim(), `Missing ${lang} edition label for ${url}`);
+      }
     }
     for (const lang of languages) {
-      assert(resource.title?.[lang]?.trim(), `Missing ${lang} resource title for ${resource.url}`);
-      assert(resource.details?.[lang]?.trim(), `Missing ${lang} resource details for ${resource.url}`);
+      assert(resource.title?.[lang]?.trim(), `Missing ${lang} resource title for ${links[0].url}`);
+      assert(resource.details?.[lang]?.trim(), `Missing ${lang} resource details for ${links[0].url}`);
     }
   }
 }
